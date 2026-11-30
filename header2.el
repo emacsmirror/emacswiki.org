@@ -4,16 +4,16 @@
 ;; Description: Support for creation and update of file headers.
 ;; Author: Lynn Slater
 ;;         Drew Adams
-;; Maintainer: Drew Adams (concat "drew.adams" "@" "oracle" ".com")
-;; Copyright (C) 1996-2023, Drew Adams, all rights reserved.
+;; Maintainer: Drew Adams (concat "drew" "0000" "0001" "@gm" "ail" ".com")
+;; Copyright (C) 1996-2026, Drew Adams, all rights reserved.
 ;; Copyright (C) 1989 Free Software Foundation, Inc.
 ;; Copyright (C) 1988 Lynn Randolph Slater, Jr.
 ;; Created: Tue Aug  4 17:06:46 1987
 ;; Version: 0
 ;; Package-Requires: ()
-;; Last-Updated: Sun Jul 19 15:25:47 2026 (-0700)
+;; Last-Updated: Sun Nov 29 18:30:36 2026 (-0800)
 ;;           By: drew0
-;;     Update #: 2043
+;;     Update #: 2052
 ;; URL: https://www.emacswiki.org/emacs/download/header2.el
 ;; Doc URL: https://emacswiki.org/emacs/AutomaticFileHeaders
 ;; Keywords: tools, docs, maint, abbrev, local
@@ -55,10 +55,10 @@
 ;;   `header-version', `headerable-file-p', `make-box-comment',
 ;;   `make-divider', `make-revision', `nonempty-comment-end',
 ;;   `nonempty-comment-start', `register-file-header-action',
-;;   `section-comment-start', `true-mode-name', `uniquify-list',
-;;   `update-file-name', `update-last-modified-date',
-;;   `update-last-modifier', `update-lib-requires',
-;;   `update-write-count'.
+;;   `section-comment-start', `send-header2-bug-report',
+;;   `true-mode-name', `uniquify-list', `update-file-name',
+;;   `update-last-modified-date', `update-last-modifier',
+;;   `update-lib-requires', `update-write-count'.
 ;;
 ;; User options (variables) defined here:
 ;;
@@ -70,7 +70,8 @@
 ;; Other variables defined here:
 ;;
 ;;   `file-header-update-alist', `header-auto-update-enabled',
-;;   `header-multiline', `header-prefix-string', `return-to'.
+;;   `header-multiline', `header-prefix-string',
+;;   `mailto-header2-bug-report-text', `return-to'.
 ;;
 ;;
 ;; To have Emacs update file headers automatically whenever you save a
@@ -173,6 +174,9 @@
 ;;
 ;;; Change Log:
 ;;
+;; 2026/11/29 drew0
+;;     Added: mailto-header2-bug-report-text, send-header2-bug-report.
+;;     Updated Maintainer address.
 ;; 2026/07/19 drew0
 ;;     Automatic-File-Header: Updated mailto address.
 ;; 2023/01/26 dadams
@@ -1153,6 +1157,22 @@ result of `update-lib-requires'."
             (error (insert libreq-file-header (header-prefix-string) "  "
                            (error-message-string err) ".\n;;\n"))))))))
 
+
+;;;###autoload (autoload 'mailto-bug-report-text "header2.el")
+(defconst mailto-header2-bug-report-text
+  (format (concat "mailto:" "drew" "0000" "0001" "@gm" "ail" ".com?subject=\
+header2.el bug: \
+&body=Describe bug below, using a precise recipe that starts with `emacs -Q' or `emacs -q'.  \
+Be sure to mention the `Update #' from header of the header2.el file header.\
+%%0A%%0AEmacs version: %s")
+          (emacs-version))
+  "Boilerplate text in header2.el bug report emails.")
+
+;;;###autoload (autoload 'send-bug-report "header2.el")
+(defun send-header2-bug-report ()          ; Not bound
+  "Send a bug report about a header2.el problem."
+  (interactive)
+  (browse-url mailto-header2-bug-report-text))
 
 
 ;;(setq file-header-update-alist  nil)
