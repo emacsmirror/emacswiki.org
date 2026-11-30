@@ -11,9 +11,9 @@
 ;; Created: Tue Aug  4 17:06:46 1987
 ;; Version: 0
 ;; Package-Requires: ()
-;; Last-Updated: Sun Nov 29 18:30:36 2026 (-0800)
+;; Last-Updated: Mon Nov 30 14:40:19 2026 (-0800)
 ;;           By: drew0
-;;     Update #: 2052
+;;     Update #: 2070
 ;; URL: https://www.emacswiki.org/emacs/download/header2.el
 ;; Doc URL: https://emacswiki.org/emacs/AutomaticFileHeaders
 ;; Keywords: tools, docs, maint, abbrev, local
@@ -174,9 +174,11 @@
 ;;
 ;;; Change Log:
 ;;
-;; 2026/11/29 drew0
+;; 2026/11/30 drew0
 ;;     Added: mailto-header2-bug-report-text, send-header2-bug-report.
 ;;     Updated Maintainer address.
+;;     register-file-header-action: Made final SPC optional.
+;;     Reduced header-max from 50000 to 2000.
 ;; 2026/07/19 drew0
 ;;     Automatic-File-Header: Updated mailto address.
 ;; 2023/01/26 dadams
@@ -401,7 +403,7 @@ Be sure to mention the `Update #' from the file header.\
   :link '(emacs-commentary-link :tag "Commentary" "header2")
   )
 
-(defcustom header-max 50000
+(defcustom header-max 2000
   "*Maximum number of chars to examine for header updating."
   :type 'integer :group 'Automatic-File-Header)
 
@@ -819,9 +821,9 @@ with the same args overwrites the previous FUNCTION-TO-CALL."
 ;; (register-file-header-action "\$VERSION[ \t]*=[ \t]*\"\\([0-9]+\\.\\)+"
 ;;                              'update-write-count)
 
-(register-file-header-action "Last-Updated[ \t]*: " 'update-last-modified-date)
-(register-file-header-action "          By[ \t]*: " 'update-last-modifier)
-(register-file-header-action "    Update #[ \t]*: " 'update-write-count)
+(register-file-header-action "Last-Updated[ \t]*: ?" 'update-last-modified-date)
+(register-file-header-action "          By[ \t]*: ?" 'update-last-modifier)
+(register-file-header-action "    Update #[ \t]*: ?" 'update-write-count)
 (when (boundp 'libreq-file-header)
   (register-file-header-action libreq-file-header 'update-lib-requires))
 
