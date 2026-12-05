@@ -4,13 +4,13 @@
 ;; Description: Highlighting commands.
 ;; Author: Drew Adams
 ;; Maintainer: Drew Adams (concat "drew.adams" "@" "oracle" ".com")
-;; Copyright (C) 1995-2025, Drew Adams, all rights reserved.
+;; Copyright (C) 1995-2026, Drew Adams, all rights reserved.
 ;; Created: Wed Oct 11 15:07:46 1995
 ;; Version: 0
 ;; Package-Requires: ()
-;; Last-Updated: Sun Jul 19 15:23:08 2026 (-0700)
+;; Last-Updated: Sat Dec  5 15:40:48 2026 (-0800)
 ;;           By: drew0
-;;     Update #: 4448
+;;     Update #: 4470
 ;; URL: https://www.emacswiki.org/emacs/download/highlight.el
 ;; URL (GIT mirror): https://framagit.org/steckerhalter/highlight.el
 ;; Doc URL: https://www.emacswiki.org/emacs/HighlightLibrary
@@ -19,24 +19,31 @@
 ;;
 ;; Features that might be required by this library:
 ;;
-;;   `apropos', `apropos+', `auth-source', `avoid', `backquote',
-;;   `bookmark', `bookmark+', `bookmark+-1', `bookmark+-bmu',
-;;   `bookmark+-key', `bookmark+-lit', `button', `bytecomp', `cconv',
-;;   `cl-generic', `cl-lib', `cl-macs', `cmds-menu', `col-highlight',
+;;   `ansi-color', `apropos', `apropos+', `auth-source', `avoid',
+;;   `backquote', `bookmark', `bookmark+', `bookmark+-1',
+;;   `bookmark+-bmu', `bookmark+-key', `bookmark+-lit', `button',
+;;   `bytecomp', `cal-menu', `calendar', `cconv', `cl-generic',
+;;   `cl-lib', `cl-macs', `cmds-menu', `col-highlight', `comint',
 ;;   `crosshairs', `custom', `doremi', `doremi-frm', `easymenu',
 ;;   `eieio', `eieio-core', `eieio-loaddefs', `epg-config',
-;;   `facemenu', `facemenu+', `faces', `faces+', `fit-frame',
-;;   `font-lock', `font-lock+', `font-lock-menus', `frame-cmds',
-;;   `frame-fns', `gv', `help+', `help-fns', `help-fns+',
-;;   `help-macro', `help-macro+', `help-mode', `hexrgb', `hl-line',
-;;   `hl-line+', `info', `info+', `kmacro', `macroexp', `menu-bar',
-;;   `menu-bar+', `misc-cmds', `misc-fns', `mwheel', `nadvice',
-;;   `naked', `package', `palette', `password-cache', `pp', `pp+',
-;;   `radix-tree', `rect', `replace', `ring', `second-sel', `seq',
-;;   `strings', `syntax', `tabulated-list', `text-mode', `thingatpt',
-;;   `thingatpt+', `timer', `url-handlers', `url-parse', `url-vars',
-;;   `vline', `w32browser-dlgopen', `wid-edit', `wid-edit+',
-;;   `widget', `zones'.
+;;   `facemenu', `facemenu+', `faces', `faces+', `find-func',
+;;   `fit-frame', `font-lock', `font-lock+', `font-lock-menus',
+;;   `format-spec', `frame-cmds', `frame-fns', `gv', `help+',
+;;   `help-fns', `help-fns+', `help-macro', `help-macro+',
+;;   `help-mode', `hexrgb', `hl-line', `hl-line+', `info', `info+',
+;;   `kmacro', `macroexp', `menu-bar', `menu-bar+', `misc-cmds',
+;;   `misc-fns', `mwheel', `nadvice', `naked', `ob', `ob-comint',
+;;   `ob-core', `ob-emacs-lisp', `ob-eval', `ob-exp', `ob-keys',
+;;   `ob-lob', `ob-ref', `ob-table', `ob-tangle', `org',
+;;   `org-compat', `org-entities', `org-faces', `org-footnote',
+;;   `org-list', `org-macro', `org-macs', `org-pcomplete', `org-src',
+;;   `outline', `overlay', `package', `palette', `password-cache',
+;;   `pcomplete', `pp', `pp+', `radix-tree', `rect', `regexp-opt',
+;;   `replace', `ring', `second-sel', `seq', `strings', `syntax',
+;;   `tabulated-list', `text-mode', `thingatpt', `thingatpt+',
+;;   `time-date', `timer', `url-handlers', `url-parse', `url-vars',
+;;   `vline', `w32-browser', `w32browser-dlgopen', `wid-edit',
+;;   `wid-edit+', `widget', `zones'.
 ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;
@@ -787,6 +794,11 @@
 ;;
 ;;(@* "Change log")
 ;;
+;; 2026/12/05 drew0
+;;     hlt-highlighter, hlt-highlight-region, hlt-yank-props:
+;;       Changed legacy property font-lock-ignore to font-lock+-ignore, because of font-lock+.el change.
+;;     hlt-eraser, hlt-unhighlight-region, hlt-yank-props:
+;;       Remove both properties font-lock+-ignore and legacy font-lock-ignore.
 ;; 2026/07/19 drew0
 ;;     highlight (defgroup): Updated mailto address.
 ;; 2025/08/15 dadams
@@ -1449,7 +1461,15 @@ This option has no effect on unhighlighting."
   "*Properties that `hlt-copy-props' and `hlt-yank-props' use by default.
 You can use a prefix argument with those commands to override the
 default behavior.
-Either a list of properties (symbols) or `t', meaning all properties."
+
+The value must be either a list of properties (symbols) or `t',
+meaning all properties.
+
+NOTE, if you use library `font-lock+.el' (recommended):
+ Commands `hlt-copy-props' and `hlt-yank-props' ignore option
+ `yank-excluded-properties' (which affects only standard commands such
+ as `yank').  So properties listed here (such as `face') are yanked by
+ `hlt-yank-props' even if they appear in `yank-excluded-properties'."
   :type '(choice
           (const :tag "All properties" t)
           (repeat (symbol :tag "Property")))
@@ -1700,7 +1720,7 @@ of `hlt-auto-face-backgrounds' (uses `hlt-next-face')."
                      (put-text-property start-point end-point hlt-face-prop  hlt-last-face)
                      (put-text-property start-point end-point 'hlt-highlight hlt-last-face)
                      (when (eq 'face hlt-face-prop)
-                       (put-text-property start-point end-point 'font-lock-ignore t))))))
+                       (put-text-property start-point end-point 'font-lock+-ignore t))))))
           (setq buffer-read-only  read-only)
           (set-buffer-modified-p modified-p)))))
   (message "Highlighted with face `%s'"hlt-last-face))
@@ -1756,7 +1776,9 @@ erase the face represented by the Nth entry of
                   (hlt-unhighlight-for-overlay ov start end hlt-last-face)))
               (unless (eq 'only hlt-use-overlays-flag) ; Erase text properties
                 (remove-text-properties start end '(face nil font-lock-face nil
-                                                         hlt-highlight nil font-lock-ignore nil)))))
+                                                         hlt-highlight nil
+                                                         font-lock+-ignore nil
+                                                         font-lock-ignore nil))))) ; This one is legacy.
           (setq buffer-read-only  read-only)
           (set-buffer-modified-p modified-p)))))
   (message "Removed highlighting for face `%s'" hlt-last-face))
@@ -1965,10 +1987,10 @@ on the optional arguments, as follows:
                    (when (hlt-nonempty-region-p)
                      (put-text-property start end 'hlt-highlight    face)
                      (when (eq 'face hlt-face-prop)
-                       (put-text-property start end 'font-lock-ignore t))))
+                       (put-text-property start end 'font-lock+-ignore t))))
                   (t (put-text-property start end hlt-face-prop     face)
                      (put-text-property start end 'hlt-highlight    face)
-                     (when (eq 'face hlt-face-prop) (put-text-property start end 'font-lock-ignore t))))
+                     (when (eq 'face hlt-face-prop) (put-text-property start end 'font-lock+-ignore t))))
             (setq buffer-read-only  read-only)
             (set-buffer-modified-p modified-p))
           (when msgp (let ((remove-msg  "\\[hlt-unhighlight-region]' to remove highlighting"))
@@ -2036,10 +2058,12 @@ If `hlt-use-overlays-flag' is not `only', then remove text-property
                       ;;     properties that belongs to Highlight, and set the value to be the same as
                       ;;     it is, but without `hlt-last-face'.
                       (remove-text-properties
+                       ;; Remove both `font-lock+-ignore' and legacy `font-lock-ignore'.
                        beg (1+ beg) (if mousep
-                                        '(mouse-face nil hlt-highlight nil font-lock-ignore nil)
-                                      '(face nil font-lock-face nil
-                                             hlt-highlight nil font-lock-ignore nil)))))
+                                        '(mouse-face nil hlt-highlight nil
+                                                     font-lock+-ignore nil font-lock-ignore nil)
+                                      '(face nil font-lock-face nil hlt-highlight nil
+                                             font-lock+-ignore nil font-lock-ignore nil)))))
                   (setq beg  (1+ beg)))))
             (setq buffer-read-only  read-only-p)
             (set-buffer-modified-p modified-p))
@@ -2783,18 +2807,21 @@ NOTE: If the list of copied text properties is empty, then yanking
     (undo-boundary)
     (setq buffer-read-only  nil)
     (set-text-properties start end props-to-yank)
-    ;; Set/reset props `hlt-highlight' and `font-lock-ignore', if `face' is one of the props.
+    ;; Set/reset props `hlt-highlight' and `font-lock+-ignore' (and remove legacy `font-lock-ignore'), if
+    ;; `face' is one of the props.
     ;; (The Emacs 20 code here is fudged: it just uses `member' instead of `plist-member'.)
     (cond ((fboundp 'plist-member)
            (put-text-property start end 'hlt-highlight (and (plist-member props-to-yank hlt-face-prop)  t))
            (when (eq 'face hlt-face-prop)
-             (put-text-property start end 'font-lock-ignore (and (plist-member props-to-yank hlt-face-prop)
-                                                                 t))))
-          ;; Emacs 20 - no `plist-member'.  (Though `font-lock-ignore' has no effect for Emacs 20.)
+             (put-text-property start end 'font-lock+-ignore (and (plist-member props-to-yank hlt-face-prop)
+                                                                  t))
+             (remove-text-properties start end '(font-lock-ignore nil))))
+          ;; Emacs 20 - no `plist-member'.  (Though `font-lock(+)-ignore' has no effect for Emacs 20.)
           (t
-           (put-text-property start end 'hlt-highlight    (and (member hlt-face-prop props-to-yank)  t))
+           (put-text-property start end 'hlt-highlight (and (member hlt-face-prop props-to-yank)  t))
            (when (eq 'face hlt-face-prop)
-             (put-text-property start end 'font-lock-ignore (and (member hlt-face-prop props-to-yank)  t)))))
+             (put-text-property start end 'font-lock+-ignore (and (member hlt-face-prop props-to-yank)  t))
+             (remove-text-properties start end '(font-lock-ignore nil)))))
     (setq buffer-read-only  read-only)
     (set-buffer-modified-p modified-p)
     (when msgp (if props-to-yank
