@@ -11,9 +11,9 @@
 ;; Created: Tue Aug  4 17:06:46 1987
 ;; Version: 0
 ;; Package-Requires: ()
-;; Last-Updated: Mon Nov 30 14:40:19 2026 (-0800)
+;; Last-Updated: Fri Dec  4 14:26:24 2026 (-0800)
 ;;           By: drew0
-;;     Update #: 2070
+;;     Update #: 2072
 ;; URL: https://www.emacswiki.org/emacs/download/header2.el
 ;; Doc URL: https://emacswiki.org/emacs/AutomaticFileHeaders
 ;; Keywords: tools, docs, maint, abbrev, local
@@ -174,6 +174,8 @@
 ;;
 ;;; Change Log:
 ;;
+;; 2026/12/04 drew0
+;;     Increased header-max from 2000 to 10000.
 ;; 2026/11/30 drew0
 ;;     Added: mailto-header2-bug-report-text, send-header2-bug-report.
 ;;     Updated Maintainer address.
@@ -403,7 +405,7 @@ Be sure to mention the `Update #' from the file header.\
   :link '(emacs-commentary-link :tag "Commentary" "header2")
   )
 
-(defcustom header-max 2000
+(defcustom header-max 10000
   "*Maximum number of chars to examine for header updating."
   :type 'integer :group 'Automatic-File-Header)
 
