@@ -1,42 +1,44 @@
 == What ==
 A blog carnival is a form of independent, personally curated content aggregation, often hosted by different people in rotation, in which the host would write a post linking to any posts submitted on the chosen topic. (cf. [https://indieweb.org/blog_carnival Blog Carnival on IndieWeb Wiki])
 Inspiration: [https://indieweb.org/IndieWeb_Carnival IndieWeb Carnival], still ongoing as of 2025-06-03.
+
 == Why ==
 An Emacs Carnival helps motivate community members to post on their personal blogs. The Carnival topics provide inspiration for writing on a shared theme, like a writing prompt in writing workshops. This in turn may inspire readers (and participants), and help them appreciate all the different takes on seemingly the same thing. This way, we all get out of the editor to talk about the editor.
 
 In the ecosystem of Emacs, there sure will be surprises! Submissions to the Carnival will show how diverse our community is.
 
 Above all, it's to have some fun -- on the web, with each other, with Emacs.
+
 == How ==
 
 Each month, the carnival has a different host, and the host comes up with the topic.
 They post it both on their website and here. Then, other people post their submissions and alert the host about them. At the end of the month, the host collects all the received submissions and posts an overview of it.
+
 == List of Carnivals ==
 === 2025 ===
 || Month     || Host || Topic ||
-|| June      || [[ctietze]] || [https://christiantietze.de/posts/2025/06/emacs-carnival-2025-06-take-two/ "Take Two"] ||
-|| July      || [[gnewman]] || [https://gregnewman.io/blog/emacs-carnival-2025-07-writing-experience/ "Writing Experience"] ||
-|| August    || [[takeonrules]] || [https://takeonrules.com/2025/08/01/emacs-carnival-2025-08-your-elevator-pitch-for-emacs/ "Your Elevator Pitch for Emacs"] ||
-|| September || [[rodiongoritskov]] || [https://goritskov.com/posts/obscure_packages.html "Obscure packages"] ||
-|| October   || [[AndyDrop]] || [https://plaindrops.de/blog/2025/emacscarnival/ "Maintenance, server or home or garden"] ||
-|| November  || [[donaldh]] || [https://donaldh.wtf/2025/10/emacs-carnival-2025-11-an-ode-to-org-babel/ "An ode to org-babel"] ||
-|| December  || [[GeorgeJones]] || [https://curious.port111.com/2025/11/01/emacs-carnival-december-the-people.html/ "The People of Emacs"] ||
+|| June      || [[ctietze]] || "[https://christiantietze.de/posts/2025/06/emacs-carnival-2025-06-take-two/ Take Two]" ||
+|| July      || [[gnewman]] || "[https://gregnewman.io/blog/emacs-carnival-2025-07-writing-experience/ Writing Experience]" ||
+|| August    || [[takeonrules]] || "[https://takeonrules.com/2025/08/01/emacs-carnival-2025-08-your-elevator-pitch-for-emacs/ Your Elevator Pitch for Emacs]" ||
+|| September || [[rodiongoritskov]] || "[https://goritskov.com/posts/obscure_packages.html Obscure packages]" ||
+|| October   || [[AndyDrop]] || "[https://plaindrops.de/blog/2025/emacscarnival/ Maintenance, server or home or garden]" ||
+|| November  || [[donaldh]] || "[https://donaldh.wtf/2025/10/emacs-carnival-2025-11-an-ode-to-org-babel/ An ode to org-babel]" ||
+|| December  || [[GeorgeJones]] || "[https://curious.port111.com/2025/11/01/emacs-carnival-december-the-people.html/ The People of Emacs]" ||
 
 === 2026 ===
 || Month     || Host || Topic ||
-|| January   || [[ctietze]] || [https://christiantietze.de/posts/2026/01/emacs-carnival-2026-01-this-year-i-will/ "This year, I'll..."] ||
-|| February  || SachaChua || [https://sachachua.com/blog/2026/01/emacs-carnival-february-2026-completion/ "Completion"] ||
-|| March     || PhilipKaludercic || [https://sdf.org/~pkal/blog/emacs/mistakes.html "Mistakes and Misconceptions"] ||
+|| January   || [[ctietze]] || "[https://christiantietze.de/posts/2026/01/emacs-carnival-2026-01-this-year-i-will/ This year, I'll…]" ||
+|| February  || SachaChua || "[https://sachachua.com/blog/2026/01/emacs-carnival-february-2026-completion/ Completion]" ||
+|| March     || PhilipKaludercic || "[https://sdf.org/~pkal/blog/emacs/mistakes.html Mistakes and Misconceptions]" ||
 || April     || [[Cena]] ||  "[[CarnivalApril2026|Newbies/Starter Kits]]"  ||
-|| May       || SachaChua || "[[CarnivalMay2026|May I recommend...]]"  ||
-|| June      || [[rossabaker]] || [https://rossabaker.com/blog/underappreciated-emacs-built-ins/ "Underappreciated built-ins"] ||
-|| July      ||  [[AndyDrop]] || [https://plaindrops.de/blog/2026/emacscarnival2607/ "Programming"] ||
-|| August    || Charlie Holland || [https://www.chiply.dev/post-august-emacs-carnival "The Search for Knowledge"] ||
+|| May       || SachaChua || "[[CarnivalMay2026|May I recommend…]]"  ||
+|| June      || [[rossabaker]] || "[https://rossabaker.com/blog/underappreciated-emacs-built-ins/ Underappreciated built-ins]" ||
+|| July      ||  [[AndyDrop]] || "[https://plaindrops.de/blog/2026/emacscarnival2607/ Programming]" ||
+|| August    || Charlie Holland || "[https://www.chiply.dev/post-august-emacs-carnival The Search for Knowledge]" ||
 || September || RaymondZeitler || "[[CarnivalSeptember2026|Games]]" ||
 || October   || [[GeorgeJones]] || "[[CarnivalOctober2026|Are keyboards and M-x here to stay?]]" ||
 || November  || RaymondZeitler || "[[CarnivalNovember2026|New (to you) Features?]]" ||
-|| December  || SachaChua || [[CarnivalDecember2026|EmacsConf discussion topics: community, LLMs, and more]] ||
-
+|| December  || SachaChua || "[[CarnivalDecember2026|EmacsConf discussion topics: community, LLMs, and more]]" ||
 
 == “I want to host!” ==
 Great, thank you!
