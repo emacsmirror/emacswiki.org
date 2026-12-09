@@ -1,0 +1,3 @@
+---
+'''Mission Control''' (https://github.com/joncraven/mission-control-el) (GPL-3+) is an Emacs-native Kanban task buffer: open one board with M-x mc-launch, drive columns and cards with keybindings, and board state persists to JSON locally -- no external services, no browser. The design is modular (core / api / kanban / persist / ui) and is intended to grow into a single buffer for every task backend (Kanban today; org-mode and external APIs planned). Early release (v0.1.0, 42 ERT tests); reviewers and patchers welcome.
+---
