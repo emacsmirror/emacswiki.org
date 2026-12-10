@@ -1,35 +1,34 @@
-;;; descr-text+.el --- Extensions to `descr-text.el'.
+;;; descr-text+.el --- Extensions to `descr-text.el'.  -*- lexical-binding:nil -*-
 ;;
 ;; Filename: descr-text+.el
 ;; Description: Extensions to `descr-text.el'.
 ;; Author: Drew Adams
-;; Maintainer: Drew Adams (concat "drew.adams" "@" "oracle" ".com")
-;; Copyright (C) 2011-2018, Drew Adams, all rights reserved.
+;; Maintainer: Drew Adams (concat "drew" "0000" "0001" "@gm" "ail" ".com")
+;; Copyright (C) 2011-2026, Drew Adams, all rights reserved.
 ;; Created: Thu Nov 24 11:57:04 2011 (-0800)
 ;; Version: 0
 ;; Package-Requires: ()
-;; Last-Updated: Sun Apr 29 14:30:10 2018 (-0700)
-;;           By: dradams
-;;     Update #: 411
+;; Last-Updated: Thu Dec 10 07:56:54 2026 (-0800)
+;;           By: drew0
+;;     Update #: 420
 ;; URL: https://www.emacswiki.org/emacs/download/descr-text%2b.el
 ;; Keywords: help, characters, description
-;; Compatibility: GNU Emacs: 22.x, 23.x, 24.x, 25.x, 26.x
+;; Compatibility: GNU Emacs: 22.x, 23.x, 24.x, 25.x, 26.x, 27.x, 28.x, 29.x, 30.x, 31.x
 ;;
 ;; Features that might be required by this library:
 ;;
-;;   `button', `cl', `cl-lib', `descr-text', `gv', `help-fns',
-;;   `help-fns+', `help-mode', `info', `macroexp', `naked',
-;;   `radix-tree', `wid-edit', `wid-edit+'.
+;;   `auth-source', `button', `cl-generic', `cl-lib', `cl-macs',
+;;   `descr-text', `eieio', `eieio-core', `eieio-loaddefs',
+;;   `epg-config', `gv', `help-fns', `help-fns+', `help-mode',
+;;   `info', `macroexp', `naked', `package', `password-cache',
+;;   `radix-tree', `seq', `tabulated-list', `url-handlers',
+;;   `url-parse', `url-vars', `wid-edit', `wid-edit+'.
 ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;
 ;;; Commentary:
 ;;
 ;;    Extensions to `descr-text.el'.
-;;
-;;    Note: As of Emacs 24.4, byte-compiling this file in one Emacs
-;;    version and using the compiled file in another Emacs version
-;;    does not work.
 ;;
 ;;
 ;;  Button types defined here:
@@ -53,6 +52,8 @@
 ;;
 ;;; Change Log:
 ;;
+;; 2026/12/10 drew0
+;;     describe-property-list: Apply fix for Emacs bug #82409.
 ;; 2018/04/29 dadams
 ;;     describe-char: Update for Emacs 26-27.
 ;; 2015/05/08 dadams
@@ -185,10 +186,13 @@ Optional arg MAX-WIDTH is the max width needed so far (defaults to 0)."
                                         (prin1-to-string (nth 0 b) t)))))
     (let ((key    (nth 0 elt))
 	  (value  (nth 1 elt)))
-      (insert (propertize (format "  %-20s " key) 'face 'help-argument-name))
+      (insert (format "  %-20s "
+                      ;; Note: KEY does not have to be a symbol, it can
+                      ;; be any Lisp object
+                      (propertize (format "%S" key) 'face 'help-argument-name)))
       (cond ((eq key 'category)
 	     (insert-text-button (symbol-name value)
-                                 'action `(lambda (&rest ignore) (describe-text-category ',value))
+                                 'action `(lambda (&rest _ignore) (describe-text-category ',value))
                                  'follow-link t
                                  'help-echo "mouse-2, RET: describe this category")
              (setq max-width  (max max-width (current-column))))
