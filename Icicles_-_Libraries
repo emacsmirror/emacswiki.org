@@ -178,6 +178,9 @@ sketchy". -- DarrenYin) This downloads only Icicles files, not any of its depend
 
         wget https://www.emacswiki.org/emacs/download/icicles{,-chg,-cmd1,-cmd2,-doc1,-doc2,-face,-fn,-mac,-mcmd,-mode,-opt,-var}.el
 
+----
+
+[new]
 Dec 14 2026 - wget blocked? Looking for current recommended way to install icicles
 {{{
 $ wget https://www.emacswiki.org/emacs/download/icicles{,-chg,-cmd1,-cmd2,-doc1,-doc2,-face,-fn,-mac,-mcmd,-mode,-opt,-var}.el
@@ -188,6 +191,16 @@ Connecting to www.emacswiki.org (www.emacswiki.org)|2a00:17d8:100::4ab1|:443... 
 HTTP request sent, awaiting response... 402 Payment Required
 2026-12-14 13:56:08 ERROR 402: Payment Required.
 }}}
+
+[new:DrewAdams:2026-12-15 18:10 UTC]
+
+Sorry, but I don't know anything about wget.  I'll send an Email to Alex Schroeder, to see if he can help. 
+
+As a workaround you can download each of the files separately (manually). Once downloaded, just put them in a directory that's in your `load-path' and put ##(require 'icicles)## in your init file.
+
+-- DrewAdams
+
+[new]
 
 July 26th 2019, Error 400 - bad request
 
