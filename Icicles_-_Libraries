@@ -164,7 +164,9 @@ Two alternative methods:
 
 '''3.''' '''Bulk Download Using a Shell Script Outside Emacs:''' (UNIX, GNU/Linux) 
 
-Use `wget': <tt>[[get-icicles.sh]]</tt>. Thanks to LeWang for that. Thanks to MishaGorodnitzky for tweaking it to get around an EmacsWiki limit on how many files you can download per second.
+Use `wget': <tt>[[get-icicles.sh]]</tt>. Thanks to LeWang for that. Thanks to MishaGorodnitzky for tweaking it to get around an EmacsWiki limit on how many files you can download per second.  You need to provide this cookie <tt>--header "Cookie: botcheck=1"</tt>. E.g.:
+
+<tt>--header "Cookie: botcheck=1" get-icicles.sh</tt>
 
 
 '''4'''. '''Bulk Download Using a Python script''': <tt>[[icicles_dler.py]]</tt>.
@@ -176,9 +178,33 @@ sketchy". -- DarrenYin) This downloads only Icicles files, not any of its depend
 '''5.''' '''Bulk Download Using `wget' Directly''' 
 * Required libraries:
 
-        wget https://www.emacswiki.org/emacs/download/icicles{,-chg,-cmd1,-cmd2,-doc1,-doc2,-face,-fn,-mac,-mcmd,-mode,-opt,-var}.el
+        wget --header "Cookie: botcheck=1" https://www.emacswiki.org/emacs/download/icicles{,-chg,-cmd1,-cmd2,-doc1,-doc2,-face,-fn,-mac,-mcmd,-mode,-opt,-var}.el
 
-----
+
+* Optional libraries:
+
+        wget https://www.emacswiki.org/emacs/download/{apropos-fn%2bvar,bookmark%2b,col-highlight,crosshairs,doremi,doremi-frm,frame-cmds,fuzzy-match,hexrgb,hl-line%2b,icomplete%2b,info%2b,lacarte,mb-depth%2b,pp%2b,synonyms,thingatpt%2b,vline}.el
+
+-- JoniDiMontago
+
+
+
+[new:DrewAdams:2009-04-17 07:54 UTC Updated by BoruchBaum 2018-04-03]
+'''Note:''' The remaining methods perform downloads from the GitHubMirror, and so have in common two disadvantages: 1) They download only the Icicles files themselves, not any of their dependencies or recommended related libraries. Those related libraries are also available on the GitHubMirror, but in ''separate'' git repositories; 2) They might not always have the absolute most up-to-date version because the GitHubMirror is updated  only periodically (e.g. once a week).
+
+(Note too that repository names on
+GitHub cannot contain a plus character (`##+##').  So, for example, '''[[Bookmark+]]''' files are available from repository
+https://github.com/emacsmirror/bookmark-plus, not ##https://github.com/emacsmirror/bookmark+##.)
+
+
+[new]
+
+July 26th 2019, Error 400 - bad request
+[new]
+
+I was able to use the icicles-install.el method successfully! 
+
+-- Ian
 
 [new]
 Dec 14 2026 - wget blocked? Looking for current recommended way to install icicles
@@ -200,31 +226,27 @@ As a workaround you can download each of the files separately (manually). Once d
 
 -- DrewAdams
 
-[new]
+[new:DrewAdams:2026-12-15 23:40 UTC]
 
-I was able to use the icicles-install.el method successfully! 
+Heard back from Alex.  Here's the info you need:
 
--- Ian
+The 402 Payment Required error is what gets shown when people or bots
+cannot answer the "Are you human?"  question. To answer correctly sets
+a cookie called "botcheck" to the value "1". In order to do the same
+with wget, one needs to use the following argument:
 
-[new]
+<tt>--header "Cookie: botcheck=1"</tt>
 
-July 26th 2019, Error 400 - bad request
+So whatever you want to download, use the following:
 
-* Optional libraries:
+<tt>wget --header "Cookie: botcheck=1" ...</tt>
 
-        wget https://www.emacswiki.org/emacs/download/{apropos-fn%2bvar,bookmark%2b,col-highlight,crosshairs,doremi,doremi-frm,frame-cmds,fuzzy-match,hexrgb,hl-line%2b,icomplete%2b,info%2b,lacarte,mb-depth%2b,pp%2b,synonyms,thingatpt%2b,vline}.el
+And if you want to use curl instead of wget, a similar argument
+is required:
 
--- JoniDiMontago
+<tt>curl --cookie "botcheck=1" ...</tt>
 
 
-
-[new:DrewAdams:2009-04-17 07:54 UTC Updated by BoruchBaum 2018-04-03]
-'''Note:''' The remaining methods perform downloads from the GitHubMirror, and so have in common two disadvantages: 1) They download only the Icicles files themselves, not any of their dependencies or recommended related libraries. Those related libraries are also available on the GitHubMirror, but in ''separate'' git repositories; 2) They might not always have the absolute most up-to-date version because the GitHubMirror is updated  only periodically (e.g. once a week).
-
-(Note too that repository names on
-GitHub cannot contain a plus character (`##+##').  So, for example, '''[[Bookmark+]]''' files are available from repository
-https://github.com/emacsmirror/bookmark-plus, not ##https://github.com/emacsmirror/bookmark+##.)
-[new]
 
 
 '''6.''' '''Manual Download Using `git''''
