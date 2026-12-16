@@ -246,7 +246,11 @@ is required:
 
 <tt>curl --cookie "botcheck=1" ...</tt>
 
+[new]
 
+I tried the new wget syntax and it works, I did not try curl.  But now the bots know :-o ... hopefully that doesn't cause more trouble.
+
+[new]
 
 
 '''6.''' '''Manual Download Using `git''''
