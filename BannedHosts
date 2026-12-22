@@ -183,3 +183,4 @@
 ^94\.153\.([0-9]|[1-9][0-9]|1([0-1][0-9]|12[0-7])) # 2026-02-17 [94.153.0.0 - 94.153.127.255] Comments on BannedContent
 ^87\. # 2026-10-11 [87.0.0.0 - 87.255.255.255] NebraskaFootballSchedule2026
 ^XXX\. # 2026-10-20 [2a00:0000:0000:0000:0000:0000:0000:0000 - 2a0f:ffff:ffff:ffff:ffff:ffff:ffff:ffff] 8964museum.el
+^Anonymous\.\.\. # 2026-12-22 [Anonymous - Anonymous] RoketLink
